@@ -299,8 +299,8 @@ public class RiscvFrame extends Frame.Frame
 
     public void printFrame(java.io.PrintWriter writer)
     {
-	// writer.println("Riscv.RiscvFrame(");
-    writer.println("RiscvFrame(");
+	writer.println("Riscv.RiscvFrame(");
+    //writer.println("RiscvFrame(");
 	writer.println(this.name + ":");
 	writer.print("Formals(");
     
@@ -346,15 +346,35 @@ public class RiscvFrame extends Frame.Frame
     }
 
     public List<Assem.Instr> codeGen(List<Tree.Stm> stms) {
-    List<Assem.Instr> insts = new LinkedList<>();
-    Codegen cg = new Codegen(this);
-    for (Tree.Stm s : stms) {
-        insts.addAll(cg.codegen(s));
+        List<Assem.Instr> insts = new LinkedList<>();
+        CodeGen cg = new CodeGen(this);
+        for (Tree.Stm s : stms) {
+            insts.addAll(cg.codegen(s));
+        }
+        return insts;
     }
-    return insts;
-}
 
     public void procEntryExit1(List<Tree.Stm> body)
     {
+        List<Tree.Stm> prologue = new LinkedList<Tree.Stm>();
+    List<Tree.Stm> epilogue = new LinkedList<Tree.Stm>();
+
+    // save callee-saves into fresh temps
+    Temp[] saved = new Temp[calleeSaves.length];
+    for (int i = 0; i < calleeSaves.length; i++) {
+        saved[i] = new Temp();
+        prologue.add(MOVE(TEMP(saved[i]), TEMP(calleeSaves[i])));
+    }
+
+    // move incoming actuals into the formals' homes (t32 <- a0, t33 <- a1, ...)
+    for (int i = 0; i < formals.size(); i++)
+        prologue.add(MOVE(formals.get(i).exp(this), actuals.get(i).exp(this)));
+
+    // restore callee-saves in reverse order
+    for (int i = calleeSaves.length - 1; i >= 0; i--)
+        epilogue.add(MOVE(TEMP(calleeSaves[i]), TEMP(saved[i])));
+
+    body.addAll(0, prologue);
+    body.addAll(epilogue);
     }
 }

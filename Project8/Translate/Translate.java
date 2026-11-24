@@ -237,11 +237,11 @@ public class Translate implements Absyn.TreeVisitor
     public Exp visit(Absyn.WhileStmt s)
     {
 	// TODO
-        Exp cond = s.test.accept(this);
-        Tree.Stm t = s.body.accept(this).unNx();
-        Label done = new Label();
         Label test = new Label();
+        Exp cond = s.test.accept(this);
         Label body = new Label();
+        Label done = new Label();
+        Tree.Stm t = s.body.accept(this).unNx();
         return new Nx(SEQ(SEQ(SEQ(LABEL(test),
                                     cond.unCx(body, done)),
                                 SEQ(SEQ(LABEL(body),
@@ -356,17 +356,17 @@ public class Translate implements Absyn.TreeVisitor
         // return new IfThenElseExp(exp, new Ex(CONST(0)), new Ex(CONST(1)));
         // return new Ex(BINOP(Tree.BINOP.BITXOR, exp.unEx(), CONST(1)));
 
-    return new Exp() {
-        Tree.Exp unEx() {
-            return BINOP(Tree.BINOP.BITXOR, inner.unEx(), CONST(1));
-        }
-        Tree.Stm unNx() {
-            return inner.unNx();
-        }
-        Tree.Stm unCx(Label t, Label f) {
-            return inner.unCx(f, t);
-        }
-    };
+        return new Exp() {
+            Tree.Exp unEx() {
+                return BINOP(Tree.BINOP.BITXOR, inner.unEx(), CONST(1));
+            }
+            Tree.Stm unNx() {
+                return inner.unNx();
+            }
+            Tree.Stm unCx(Label t, Label f) {
+                return inner.unCx(f, t);
+            }
+        };
     }
 
     public Exp visit(Absyn.NewArrayExpr e) 
@@ -407,27 +407,53 @@ public class Translate implements Absyn.TreeVisitor
     public Exp visit(Absyn.CallExpr e) 
     {
 	// TODO
+        // Tree.Exp obj = e.target.accept(this).unEx();
+
+        // LinkedList<Tree.Exp> rest = new LinkedList<Tree.Exp>();
+        // for (Absyn.Expr a : e.args)
+        //     rest.add(a.accept(this).unEx());      // args allocate first
+
+        // Label ok = new Label();
+        // Temp r = new Temp();
+        // LinkedList<Tree.Exp> args = new LinkedList<Tree.Exp>();
+        // args.add(TEMP(r));
+        // args.addAll(rest);
+
+        // int index = e.typeIndex;
+        // int w = frame.wordSize();
+        // Tree.Exp vtable = MEM(BINOP(Tree.BINOP.PLUS, TEMP(r), CONST(-w)));
+        // Tree.Exp fn = MEM(BINOP(Tree.BINOP.PLUS, vtable, CONST(index * w)));
+        // return new Ex(ESEQ(
+        // SEQ(MOVE(TEMP(r), obj),
+        // SEQ(CJUMP(Tree.CJUMP.EQ, TEMP(r), CONST(0), frame.badPtr(), ok),
+        //     LABEL(ok))),
+        // CALL(fn, args)));
+
         Tree.Exp obj = e.target.accept(this).unEx();
-
-        LinkedList<Tree.Exp> rest = new LinkedList<Tree.Exp>();
-        for (Absyn.Expr a : e.args)
-            rest.add(a.accept(this).unEx());      // args allocate first
-
         Label ok = new Label();
         Temp r = new Temp();
+        Tree.Stm stm = SEQ(MOVE(TEMP(r), obj),
+                        SEQ(CJUMP(Tree.CJUMP.EQ, TEMP(r), CONST(0), frame.badPtr(), ok),
+                            LABEL(ok)));
+ 
+
         LinkedList<Tree.Exp> args = new LinkedList<Tree.Exp>();
         args.add(TEMP(r));
-        args.addAll(rest);
+
+        for (Absyn.Expr a : e.args) {
+            args.add(a.accept(this).unEx());
+        }
 
         int index = e.typeIndex;
         int w = frame.wordSize();
-        Tree.Exp vtable = MEM(BINOP(Tree.BINOP.PLUS, TEMP(r), CONST(-w)));
-        Tree.Exp fn = MEM(BINOP(Tree.BINOP.PLUS, vtable, CONST(index * w)));
-        return new Ex(ESEQ(
-        SEQ(MOVE(TEMP(r), obj),
-        SEQ(CJUMP(Tree.CJUMP.EQ, TEMP(r), CONST(0), frame.badPtr(), ok),
-            LABEL(ok))),
-        CALL(fn, args)));
+
+        Tree.Exp vtable =
+            MEM(BINOP(Tree.BINOP.PLUS, TEMP(r), CONST(-w)));
+
+        Tree.Exp fn =
+            MEM(BINOP(Tree.BINOP.PLUS, vtable, CONST(index * w)));
+
+        return new Ex(ESEQ(stm, CALL(fn, args)));
     }
 
     public Exp visit(Absyn.FalseExpr e)
@@ -481,10 +507,10 @@ public class Translate implements Absyn.TreeVisitor
     public Exp visit(Absyn.FieldExpr e) 
     {
     	int index		= e.typeIndex;
+        Temp result	= new Temp();
         Tree.Exp exp	= e.target.accept(this).unEx();
         Label	bad		= frame.badPtr();
         Label	ok  	= new Label();
-        Temp result	= new Temp();
         return new Ex(ESEQ(SEQ(MOVE(TEMP(result), exp),
             CJUMP(Tree.CJUMP.EQ, TEMP(result), CONST(0),bad,ok)),
             ESEQ(LABEL(ok), MEM(BINOP(Tree.BINOP.PLUS, TEMP(result), CONST(index * frame.wordSize()))))));
@@ -519,12 +545,13 @@ public class Translate implements Absyn.TreeVisitor
     public Exp visit(Absyn.ArrayExpr e)
     {
     	// TODO
-	    Tree.Exp obj = e.target.accept(this).unEx();
+        Temp a = new Temp();
+        Tree.Exp obj = e.target.accept(this).unEx();
+        Temp b = new Temp();
         Tree.Exp index = e.index.accept(this).unEx();
         int w = frame.wordSize();
 
         Label L1 = new Label(); Label L2 = new Label(); Label L3 = new Label();
-        Temp a = new Temp(); Temp b = new Temp();
     	LinkedList<Tree.Exp> args = new LinkedList<Tree.Exp>();
         args.add(TEMP(a));
 

@@ -30,8 +30,8 @@ make
 echo
 echo Running test 1
 
-java Assem.Main < testcases/Addtion.java  > proj.out
-~brylow/cosc4400/Projects/mjparser testcases/Addtion.java  | ~brylow/cosc4400/Projects/mjchecker - |  ~brylow/cosc4400/Projects/mjtranslator - | ~brylow/cosc4400/Projects/mjassem - > ref.out
+java Assem.Main < testcases/BinarySearch.java -  > proj.out
+~brylow/cosc4400/Projects/mjparser testcases/BinarySearch.java  | ~brylow/cosc4400/Projects/mjchecker - |  ~brylow/cosc4400/Projects/mjtranslator - | ~brylow/cosc4400/Projects/mjassem - > ref.out
 diff proj.out ref.out
 rm proj.out ref.out
 echo

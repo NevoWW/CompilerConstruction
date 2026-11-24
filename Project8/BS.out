@@ -1,0 +1,91 @@
+rm -f Parse/Main.class Absyn/Absyn.class Absyn/AddExpr.class Absyn/AndExpr.class Absyn/ArrayExpr.class Absyn/ArrayType.class Absyn/AssignableExpr.class Absyn/AssignStmt.class Absyn/BinOpExpr.class Absyn/BlockStmt.class Absyn/BooleanType.class Absyn/CallExpr.class Absyn/ClassDecl.class Absyn/DivExpr.class Absyn/EqualExpr.class Absyn/Expr.class Absyn/FalseExpr.class Absyn/FieldExpr.class Absyn/Formal.class Absyn/GreaterExpr.class Absyn/IdentifierExpr.class Absyn/IdentifierType.class Absyn/IfStmt.class Absyn/IntegerLiteral.class Absyn/IntegerType.class Absyn/LesserExpr.class Absyn/MethodDecl.class Absyn/MulExpr.class Absyn/NegExpr.class Absyn/NewArrayExpr.class Absyn/NewObjectExpr.class Absyn/NotEqExpr.class Absyn/NotExpr.class Absyn/NullExpr.class Absyn/OrExpr.class Absyn/PrintVisitor.class Absyn/Program.class Absyn/Stmt.class Absyn/StringLiteral.class Absyn/SubExpr.class Absyn/ThisExpr.class Absyn/ThreadDecl.class Absyn/TreeVisitor.class Absyn/TrueExpr.class Absyn/Type.class Absyn/VarDecl.class Absyn/Visitable.class Absyn/Visitor.class Absyn/VoidDecl.class Absyn/WhileStmt.class Absyn/XinuCallExpr.class Absyn/XinuCallStmt.class Symbol/Symbol.class Symbol/Table.class Types/ARRAY.class Types/BOOLEAN.class Types/CLASS.class Types/CombinedVisitor.class Types/FIELD.class Types/FUNCTION.class Types/INT.class Types/NIL.class Types/OBJECT.class Types/PrintTypeVisitor.class Types/RECORD.class Types/STRING.class Types/Type.class Types/TypesPrint.class Types/TypesTypeVisitor.class Types/TypeVisitor.class Types/Visitable.class Types/VOID.class Semant/Main.class Frame/Access.class Frame/Frame.class Riscv/CodeGen.class Riscv/InFrame.class Riscv/InReg.class Riscv/RiscvFrame.class Temp/Label.class Temp/Temp.class Translate/Cx.class Translate/DataFrag.class Translate/Ex.class Translate/Exp.class Translate/Frag.class Translate/IfThenElseExp.class Translate/Main.class Translate/Nx.class Translate/ProcFrag.class Translate/RelCx.class Translate/Translate.class Tree/BINOP.class Tree/CALL.class Tree/CJUMP.class Tree/CodeVisitor.class Tree/CONST.class Tree/ESEQ.class Tree/Exp.class Tree/EXP.class Tree/Hospitable.class Tree/IntVisitor.class Tree/JUMP.class Tree/LABEL.class Tree/MEM.class Tree/MOVE.class Tree/NAME.class Tree/Print.class Tree/SEQ.class Tree/Stm.class Tree/TEMP.class Assem/Instr.class Assem/LABEL.class Assem/Main.class Assem/MOVE.class Assem/OPER.class Canon/BasicBlocks.class Canon/Canon.class Canon/TraceSchedule.class \
+	Parse/SimpleCharStream.java Parse/ParseException.java Parse/Token.java Parse/TokenMgrError.java Parse/MiniJavaParser.java Parse/MiniJavaParserConstants.java Parse/MiniJavaParserTokenManager.java Parse/SimpleCharStream.class Parse/ParseException.class Parse/Token.class Parse/TokenMgrError.class Parse/MiniJavaParser.class Parse/MiniJavaParserConstants.class Parse/MiniJavaParserTokenManager.class\
+                'Parse/MiniJavaParser$JJCalls.class' \
+                'Parse/MiniJavaParser$LookaheadSuccess.class' 
+cd Parse; javacc MiniJavaParser.jj;
+Java Compiler Compiler Version 7.0.13 (Parser Generator)
+(type "javacc" with no arguments for help)
+Reading from file MiniJavaParser.jj . . .
+File "TokenMgrError.java" does not exist.  Will create one.
+File "ParseException.java" does not exist.  Will create one.
+File "Token.java" does not exist.  Will create one.
+File "SimpleCharStream.java" does not exist.  Will create one.
+Parser generated with 0 errors and 3 warnings.
+javac -cp . Parse/SimpleCharStream.java Parse/ParseException.java Parse/Token.java Parse/TokenMgrError.java Parse/MiniJavaParser.java Parse/MiniJavaParserConstants.java Parse/MiniJavaParserTokenManager.java
+javac -cp . Parse/Main.java
+javac -cp . Riscv/CodeGen.java
+javac -cp . Translate/Main.java
+javac -cp . Assem/Main.java
+
+Running test 1
+583,584c583,584
+<   OPER("	blt	`s0,	`s1,	`j0" uses(t72 t75 ) jumps(L66 L65 ))
+<   LABEL("L65")
+---
+>   OPER("	blt	`s0,	`s1,	`j0" uses(t72 t75 ) jumps(L65 L66 ))
+>   LABEL("L66")
+593c593
+<   LABEL("L66")
+---
+>   LABEL("L65")
+735,736c735,736
+<   OPER("	li	`d0,	1" defs(t274 ))
+<   MOVE("	mv	`d0,	`s0" defs(t84 ) uses(t274 ))
+---
+>   OPER("	li	`d0,	1" defs(t275 ))
+>   MOVE("	mv	`d0,	`s0" defs(t84 ) uses(t275 ))
+740,742c740,742
+<   OPER("	lw	`d0,	4(`s0)" defs(t276 ) uses(t91 ))
+<   OPER("	addi	`d0,	`s0,	1" defs(t275 ) uses(t276 ))
+<   MOVE("	mv	`d0,	`s0" defs(t85 ) uses(t275 ))
+---
+>   OPER("	lw	`d0,	4(`s0)" defs(t277 ) uses(t91 ))
+>   OPER("	addi	`d0,	`s0,	1" defs(t276 ) uses(t277 ))
+>   MOVE("	mv	`d0,	`s0" defs(t85 ) uses(t276 ))
+748,749c748,749
+<   OPER("	lw	`d0,	4(`s0)" defs(t277 ) uses(t92 ))
+<   OPER("	blt	`s0,	`s1,	`j0" uses(t261 t277 ) jumps(L81 L82 ))
+---
+>   OPER("	lw	`d0,	4(`s0)" defs(t278 ) uses(t92 ))
+>   OPER("	blt	`s0,	`s1,	`j0" uses(t261 t278 ) jumps(L81 L82 ))
+754,757c754,757
+<   OPER("	sll	`d0,	`s0,	1" defs(t278 ) uses(t84 ))
+<   MOVE("	mv	`d0,	`s0" defs(t87 ) uses(t278 ))
+<   OPER("	addi	`d0,	`s0,	-3" defs(t279 ) uses(t85 ))
+<   MOVE("	mv	`d0,	`s0" defs(t86 ) uses(t279 ))
+---
+>   OPER("	sll	`d0,	`s0,	1" defs(t279 ) uses(t84 ))
+>   MOVE("	mv	`d0,	`s0" defs(t87 ) uses(t279 ))
+>   OPER("	addi	`d0,	`s0,	-3" defs(t280 ) uses(t85 ))
+>   MOVE("	mv	`d0,	`s0" defs(t86 ) uses(t280 ))
+761,762c761,762
+<   OPER("	lw	`d0,	0(`s0)" defs(t280 ) uses(t94 ))
+<   MOVE("	mv	`d0,	`s0" defs(t93 ) uses(t280 ))
+---
+>   OPER("	lw	`d0,	0(`s0)" defs(t281 ) uses(t94 ))
+>   MOVE("	mv	`d0,	`s0" defs(t93 ) uses(t281 ))
+768,769c768,769
+<   OPER("	lw	`d0,	-4(`s0)" defs(t281 ) uses(t93 ))
+<   OPER("	bge	`s0,	`s1,	`j0" uses(t95 t281 ) jumps(_BADSUB L86 ))
+---
+>   OPER("	lw	`d0,	-4(`s0)" defs(t282 ) uses(t93 ))
+>   OPER("	bge	`s0,	`s1,	`j0" uses(t95 t282 ) jumps(_BADSUB L86 ))
+771,778c771,778
+<   OPER("	add	`d0,	`s0,	`s1" defs(t282 ) uses(t87 t86 ))
+<   OPER("	sll	`d0,	`s0,	2" defs(t284 ) uses(t95 ))
+<   OPER("	add	`d0,	`s0,	`s1" defs(t283 ) uses(t93 t284 ))
+<   OPER("	sw	`s0,	(`s1)" uses(t282 t283 ))
+<   OPER("	addi	`d0,	`s0,	1" defs(t285 ) uses(t84 ))
+<   MOVE("	mv	`d0,	`s0" defs(t84 ) uses(t285 ))
+<   OPER("	addi	`d0,	`s0,	-1" defs(t286 ) uses(t85 ))
+<   MOVE("	mv	`d0,	`s0" defs(t85 ) uses(t286 ))
+---
+>   OPER("	add	`d0,	`s0,	`s1" defs(t283 ) uses(t87 t86 ))
+>   OPER("	sll	`d0,	`s0,	2" defs(t285 ) uses(t95 ))
+>   OPER("	add	`d0,	`s0,	`s1" defs(t284 ) uses(t93 t285 ))
+>   OPER("	sw	`s0,	(`s1)" uses(t283 t284 ))
+>   OPER("	addi	`d0,	`s0,	1" defs(t286 ) uses(t84 ))
+>   MOVE("	mv	`d0,	`s0" defs(t84 ) uses(t286 ))
+>   OPER("	addi	`d0,	`s0,	-1" defs(t287 ) uses(t85 ))
+>   MOVE("	mv	`d0,	`s0" defs(t85 ) uses(t287 ))
+

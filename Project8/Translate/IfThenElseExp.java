@@ -60,17 +60,17 @@ public class IfThenElseExp extends Exp {
 
     Tree.Stm unCx(Label tt, Label ff) {
 	// TODO: Check for optimizations
-		if (isConst(trueExp, 1)) {
-        Label f = new Label();
-        return SEQ(cond.unCx(tt, f),
-                   SEQ(LABEL(f), falseExp.unCx(tt, ff)));
-        }
-        // a && b  ==  a ? b : 0
-        if (isConst(falseExp, 0)) {
-            Label t = new Label();
-            return SEQ(cond.unCx(t, ff),
-                    SEQ(LABEL(t), trueExp.unCx(tt, ff)));
-        }
+		// if (isConst(trueExp, 1)) {
+        // Label f = new Label();
+        // return SEQ(cond.unCx(tt, f),
+        //            SEQ(LABEL(f), falseExp.unCx(tt, ff)));
+        // }
+        // // a && b  ==  a ? b : 0
+        // if (isConst(falseExp, 0)) {
+        //     Label t = new Label();
+        //     return SEQ(cond.unCx(t, ff),
+        //             SEQ(LABEL(t), trueExp.unCx(tt, ff)));
+        // }
 
         Label t = new Label();
         Label f = new Label();
@@ -88,12 +88,12 @@ public class IfThenElseExp extends Exp {
 
     Tree.Exp unEx() {
 	// TODO: Check for optimizations
-        Tree.Exp tExp = trueExp.unEx();
-	Tree.Exp fExp = falseExp.unEx();
-	Temp r = new Temp();
-	Label t = new Label();
-	Label f = new Label();
-	Label join = new Label();
+        Temp r = new Temp();
+    Label t = new Label();
+    Label f = new Label();
+    Label join = new Label();
+    Tree.Exp tExp = trueExp.unEx();
+    Tree.Exp fExp = falseExp.unEx();
 	return ESEQ(SEQ(SEQ(cond.unCx(t, f),
 			    SEQ(SEQ(LABEL(t),
 				    SEQ(MOVE(TEMP(r), tExp),
@@ -107,12 +107,11 @@ public class IfThenElseExp extends Exp {
 
     Tree.Stm unNx() {
 	// TODO: Check for optimizations
-        Tree.Stm tStm = trueExp.unNx();
-        Tree.Stm fStm = falseExp.unNx();
-	Label t, f, join;
-	t = new Label();
-	f = new Label();
-	join = new Label();
+        Label t = new Label();
+    Label f = new Label();
+    Label join = new Label();
+    Tree.Stm tStm = trueExp.unNx();
+    Tree.Stm fStm = falseExp.unNx();
 	tStm = SEQ(SEQ(LABEL(t), tStm), JUMP(join));
 	fStm = SEQ(SEQ(LABEL(f), fStm), JUMP(join));
 	return SEQ(SEQ(cond.unCx(t, f), SEQ(tStm, fStm)), LABEL(join));
