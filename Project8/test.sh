@@ -24,14 +24,14 @@ make
 # rm NQUEENSref
 # ~brylow/cosc4400/Projects/mjparser testcases/Addtion.java | ~brylow/cosc4400/Projects/mjchecker - |  ~brylow/cosc4400/Projects/mjtranslator - > NQUEENSref.out
 
-# java Semant.Main < testcases/NQueens.java > proj.out
-# ~brylow/cosc4400/Projects/mjparser testcases/NQueens.java | ~brylow/cosc4400/Projects/mjchecker - > ref.out
+# java Semant.Main < testcases/BinarySearch.java > proj.out
+# ~brylow/cosc4400/Projects/mjparser testcases/BinarySearch.java | ~brylow/cosc4400/Projects/mjchecker - > ref.out
 
 echo
 echo Running test 1
 
-java Assem.Main < testcases/BinarySearch.java -  > proj.out
-~brylow/cosc4400/Projects/mjparser testcases/BinarySearch.java  | ~brylow/cosc4400/Projects/mjchecker - |  ~brylow/cosc4400/Projects/mjtranslator - | ~brylow/cosc4400/Projects/mjassem - > ref.out
+java Assem.Main < testcases/TreeVisitor.java -  > proj.out
+~brylow/cosc4400/Projects/mjparser testcases/TreeVisitor.java  | ~brylow/cosc4400/Projects/mjchecker - |  ~brylow/cosc4400/Projects/mjtranslator - | ~brylow/cosc4400/Projects/mjassem - > ref.out
 diff proj.out ref.out
 rm proj.out ref.out
 echo

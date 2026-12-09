@@ -220,18 +220,35 @@ public class Translate implements Absyn.TreeVisitor
     public Exp visit(Absyn.IfStmt s)
     {
 	// TODO
-        Exp cond = s.test.accept(this);
-        Exp t = s.thenStm.accept(this);
+        // Exp cond = s.test.accept(this);
+        // Exp t = s.thenStm.accept(this);
         
-        if(s.elseStm == null) {
-            Label then = new Label();
-            Label done = new Label();
-            return new Nx(SEQ(SEQ(cond.unCx(then, done), SEQ(SEQ(LABEL(then), t.unNx()), JUMP(done))),LABEL(done)));
+        // if(s.elseStm == null) {
+        //     Label then = new Label();
+        //     Label done = new Label();
+        //     return new Nx(SEQ(SEQ(cond.unCx(then, done), SEQ(SEQ(LABEL(then), t.unNx()), JUMP(done))),LABEL(done)));
+        // }
+
+        // Exp f = s.elseStm.accept(this);
+        // return new IfThenElseExp(cond, t, f);
+
+        Exp cond = s.test.accept(this);  
+        Label t = new Label();
+        Label f = new Label();
+        Tree.Stm thenS = s.thenStm.accept(this).unNx();
+        if (s.elseStm == null) {
+            return new Nx(
+            SEQ(cond.unCx(t, f),
+                SEQ(LABEL(t),
+                    SEQ(thenS, LABEL(f)))));
         }
 
-        Exp f = s.elseStm.accept(this);
-        return new IfThenElseExp(cond, t, f);
+        Label join = new Label();
+        Tree.Stm elseS = s.elseStm.accept(this).unNx();
 
+        return new Nx(SEQ(cond.unCx(t, f),
+                    SEQ(LABEL(t), SEQ(thenS, SEQ(JUMP(join),
+                    SEQ(LABEL(f), SEQ(elseS, LABEL(join))))))));
     }
 
     public Exp visit(Absyn.WhileStmt s)
@@ -304,10 +321,20 @@ public class Translate implements Absyn.TreeVisitor
 
     public Exp visit(Absyn.AndExpr e) 
     {
-        Exp e1 = e.Expr1.accept(this);
-        Exp e2 = e.Expr2.accept(this);
+        // Exp e1 = e.Expr1.accept(this);
+        // Exp e2 = e.Expr2.accept(this);
         // Short-circuit Boolean AND, with false == 0.
-        return new IfThenElseExp(e1, e2, new Ex(CONST(0)));
+        // return new IfThenElseExp(e1, e2, new Ex(CONST(0)));
+        Exp e1 = e.Expr1.accept(this);
+        Label z = new Label();          // created now, between the operands
+        Exp e2 = e.Expr2.accept(this);
+        return new Exp() {
+            Tree.Stm unCx(Label t, Label f) {
+                return SEQ(e1.unCx(z, f), SEQ(LABEL(z), e2.unCx(t, f)));
+            }
+            Tree.Exp unEx() { return new IfThenElseExp(e1, e2, new Ex(CONST(0))).unEx(); }
+            Tree.Stm unNx() { return new IfThenElseExp(e1, e2, new Ex(CONST(0))).unNx(); }
+        };
     }
 
     public Exp visit(Absyn.OrExpr e)
@@ -315,7 +342,29 @@ public class Translate implements Absyn.TreeVisitor
 	// TODO
 	    Exp e1 = e.Expr1.accept(this);
         Exp e2 = e.Expr2.accept(this);
-        return new IfThenElseExp(e1, new Ex(CONST(1)), e2);
+        // return new IfThenElseExp(e1, new Ex(CONST(1)), e2);
+
+Label z = new Label();
+
+return new Exp() {
+    Tree.Stm unCx(Label t, Label f) {
+        return SEQ(
+            e1.unCx(t, z),
+            SEQ(LABEL(z), e2.unCx(t, f))
+        );
+    }
+
+    Tree.Exp unEx() {
+        return new IfThenElseExp(
+            e1,
+            new Ex(CONST(1)),
+            e2).unEx();
+    }
+
+    Tree.Stm unNx() {
+        return EXP(unEx());
+    }
+};
     }
 
     private Exp RelCx(int op, Absyn.BinOpExpr e)
@@ -429,9 +478,9 @@ public class Translate implements Absyn.TreeVisitor
         //     LABEL(ok))),
         // CALL(fn, args)));
 
+        Temp r = new Temp();
         Tree.Exp obj = e.target.accept(this).unEx();
         Label ok = new Label();
-        Temp r = new Temp();
         Tree.Stm stm = SEQ(MOVE(TEMP(r), obj),
                         SEQ(CJUMP(Tree.CJUMP.EQ, TEMP(r), CONST(0), frame.badPtr(), ok),
                             LABEL(ok)));

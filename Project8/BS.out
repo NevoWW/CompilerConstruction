@@ -18,74 +18,245 @@ javac -cp . Translate/Main.java
 javac -cp . Assem/Main.java
 
 Running test 1
-583,584c583,584
-<   OPER("	blt	`s0,	`s1,	`j0" uses(t72 t75 ) jumps(L66 L65 ))
-<   LABEL("L65")
+79c79
+<   OPER("	la	`d0,	TV__vtable" defs(t242 ))
 ---
->   OPER("	blt	`s0,	`s1,	`j0" uses(t72 t75 ) jumps(L65 L66 ))
->   LABEL("L66")
-593c593
-<   LABEL("L66")
+>   OPER("	la	`d0,	`j0" defs(t242 ) jumps(TV__vtable ))
+141c141
+<   OPER("	la	`d0,	Tree__vtable" defs(t277 ))
 ---
->   LABEL("L65")
-735,736c735,736
-<   OPER("	li	`d0,	1" defs(t274 ))
-<   MOVE("	mv	`d0,	`s0" defs(t84 ) uses(t274 ))
+>   OPER("	la	`d0,	`j0" defs(t277 ) jumps(Tree__vtable ))
+272c272
+<   OPER("	la	`d0,	MyVisitor__vtable" defs(t309 ))
 ---
->   OPER("	li	`d0,	1" defs(t275 ))
->   MOVE("	mv	`d0,	`s0" defs(t84 ) uses(t275 ))
-740,742c740,742
-<   OPER("	lw	`d0,	4(`s0)" defs(t276 ) uses(t91 ))
-<   OPER("	addi	`d0,	`s0,	1" defs(t275 ) uses(t276 ))
-<   MOVE("	mv	`d0,	`s0" defs(t85 ) uses(t275 ))
+>   OPER("	la	`d0,	`j0" defs(t309 ) jumps(MyVisitor__vtable ))
+971,972c971,972
+<   OPER("	blt	`s0,	`s1,	`j0" uses(t90 t93 ) jumps(L37 L36 ))
+<   LABEL("L36")
 ---
->   OPER("	lw	`d0,	4(`s0)" defs(t277 ) uses(t91 ))
->   OPER("	addi	`d0,	`s0,	1" defs(t276 ) uses(t277 ))
->   MOVE("	mv	`d0,	`s0" defs(t85 ) uses(t276 ))
-748,749c748,749
-<   OPER("	lw	`d0,	4(`s0)" defs(t277 ) uses(t92 ))
-<   OPER("	blt	`s0,	`s1,	`j0" uses(t261 t277 ) jumps(L81 L82 ))
+>   OPER("	blt	`s0,	`s1,	`j0" uses(t90 t93 ) jumps(L36 L37 ))
+>   LABEL("L37")
+981c981
+<   LABEL("L37")
 ---
->   OPER("	lw	`d0,	4(`s0)" defs(t278 ) uses(t92 ))
->   OPER("	blt	`s0,	`s1,	`j0" uses(t261 t278 ) jumps(L81 L82 ))
-754,757c754,757
-<   OPER("	sll	`d0,	`s0,	1" defs(t278 ) uses(t84 ))
-<   MOVE("	mv	`d0,	`s0" defs(t87 ) uses(t278 ))
-<   OPER("	addi	`d0,	`s0,	-3" defs(t279 ) uses(t85 ))
-<   MOVE("	mv	`d0,	`s0" defs(t86 ) uses(t279 ))
+>   LABEL("L36")
+1033c1033
+<   OPER("	la	`d0,	Tree__vtable" defs(t517 ))
 ---
->   OPER("	sll	`d0,	`s0,	1" defs(t279 ) uses(t84 ))
->   MOVE("	mv	`d0,	`s0" defs(t87 ) uses(t279 ))
->   OPER("	addi	`d0,	`s0,	-3" defs(t280 ) uses(t85 ))
->   MOVE("	mv	`d0,	`s0" defs(t86 ) uses(t280 ))
-761,762c761,762
-<   OPER("	lw	`d0,	0(`s0)" defs(t280 ) uses(t94 ))
-<   MOVE("	mv	`d0,	`s0" defs(t93 ) uses(t280 ))
+>   OPER("	la	`d0,	`j0" defs(t517 ) jumps(Tree__vtable ))
+1334,1337c1334
+<   OPER("	bne	`s0,	`s1,	`j0" uses(t547 t0 ) jumps(L87 L84 ))
+<   LABEL("L84")
+<   MOVE("	mv	`d0,	`s0" defs(t126 ) uses(t113 ))
+<   OPER("	beq	`s0,	`s1,	`j0" uses(t126 t0 ) jumps(_BADPTR L85 ))
 ---
->   OPER("	lw	`d0,	0(`s0)" defs(t281 ) uses(t94 ))
->   MOVE("	mv	`d0,	`s0" defs(t93 ) uses(t281 ))
-768,769c768,769
-<   OPER("	lw	`d0,	-4(`s0)" defs(t281 ) uses(t93 ))
-<   OPER("	bge	`s0,	`s1,	`j0" uses(t95 t281 ) jumps(_BADSUB L86 ))
+>   OPER("	bne	`s0,	`s1,	`j0" uses(t547 t0 ) jumps(L84 L85 ))
+1338a1336,1338
+>   MOVE("	mv	`d0,	`s0" defs(t126 ) uses(t113 ))
+>   OPER("	beq	`s0,	`s1,	`j0" uses(t126 t0 ) jumps(_BADPTR L86 ))
+>   LABEL("L86")
+1345,1346c1345,1346
+<   OPER("	bne	`s0,	`s1,	`j0" uses(t548 t0 ) jumps(L87 L86 ))
+<   LABEL("L86")
 ---
->   OPER("	lw	`d0,	-4(`s0)" defs(t282 ) uses(t93 ))
->   OPER("	bge	`s0,	`s1,	`j0" uses(t95 t282 ) jumps(_BADSUB L86 ))
-771,778c771,778
-<   OPER("	add	`d0,	`s0,	`s1" defs(t282 ) uses(t87 t86 ))
-<   OPER("	sll	`d0,	`s0,	2" defs(t284 ) uses(t95 ))
-<   OPER("	add	`d0,	`s0,	`s1" defs(t283 ) uses(t93 t284 ))
-<   OPER("	sw	`s0,	(`s1)" uses(t282 t283 ))
-<   OPER("	addi	`d0,	`s0,	1" defs(t285 ) uses(t84 ))
-<   MOVE("	mv	`d0,	`s0" defs(t84 ) uses(t285 ))
-<   OPER("	addi	`d0,	`s0,	-1" defs(t286 ) uses(t85 ))
-<   MOVE("	mv	`d0,	`s0" defs(t85 ) uses(t286 ))
+>   OPER("	bne	`s0,	`s1,	`j0" uses(t548 t0 ) jumps(L84 L87 ))
+>   LABEL("L87")
+1351c1351
+<   LABEL("L87")
 ---
->   OPER("	add	`d0,	`s0,	`s1" defs(t283 ) uses(t87 t86 ))
->   OPER("	sll	`d0,	`s0,	2" defs(t285 ) uses(t95 ))
->   OPER("	add	`d0,	`s0,	`s1" defs(t284 ) uses(t93 t285 ))
->   OPER("	sw	`s0,	(`s1)" uses(t283 t284 ))
->   OPER("	addi	`d0,	`s0,	1" defs(t286 ) uses(t84 ))
->   MOVE("	mv	`d0,	`s0" defs(t84 ) uses(t286 ))
->   OPER("	addi	`d0,	`s0,	-1" defs(t287 ) uses(t85 ))
->   MOVE("	mv	`d0,	`s0" defs(t85 ) uses(t287 ))
+>   LABEL("L84")
+2319,2321c2319,2321
+<   OPER("	lw	`d0,	-4(`s0)" defs(t850 ) uses(t212 ))
+<   OPER("	lw	`d0,	16(`s0)" defs(t849 ) uses(t850 ))
+<   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t849 t10 ))
+---
+>   OPER("	lw	`d0,	-4(`s0)" defs(t851 ) uses(t212 ))
+>   OPER("	lw	`d0,	16(`s0)" defs(t850 ) uses(t851 ))
+>   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t850 t10 ))
+2328,2329c2328,2329
+<   OPER("	lw	`d0,	0(`s0)" defs(t851 ) uses(t214 ))
+<   MOVE("	mv	`d0,	`s0" defs(t213 ) uses(t851 ))
+---
+>   OPER("	lw	`d0,	0(`s0)" defs(t852 ) uses(t214 ))
+>   MOVE("	mv	`d0,	`s0" defs(t213 ) uses(t852 ))
+2334,2336c2334,2336
+<   OPER("	lw	`d0,	-4(`s0)" defs(t853 ) uses(t213 ))
+<   OPER("	lw	`d0,	80(`s0)" defs(t852 ) uses(t853 ))
+<   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t852 t10 t11 ))
+---
+>   OPER("	lw	`d0,	-4(`s0)" defs(t854 ) uses(t213 ))
+>   OPER("	lw	`d0,	80(`s0)" defs(t853 ) uses(t854 ))
+>   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t853 t10 t11 ))
+2367,2378c2367,2378
+<   MOVE("	mv	`d0,	`s0" defs(t863 ) uses(t1 ))
+<   MOVE("	mv	`d0,	`s0" defs(t864 ) uses(t9 ))
+<   MOVE("	mv	`d0,	`s0" defs(t865 ) uses(t18 ))
+<   MOVE("	mv	`d0,	`s0" defs(t866 ) uses(t19 ))
+<   MOVE("	mv	`d0,	`s0" defs(t867 ) uses(t20 ))
+<   MOVE("	mv	`d0,	`s0" defs(t868 ) uses(t21 ))
+<   MOVE("	mv	`d0,	`s0" defs(t869 ) uses(t22 ))
+<   MOVE("	mv	`d0,	`s0" defs(t870 ) uses(t23 ))
+<   MOVE("	mv	`d0,	`s0" defs(t871 ) uses(t24 ))
+<   MOVE("	mv	`d0,	`s0" defs(t872 ) uses(t25 ))
+<   MOVE("	mv	`d0,	`s0" defs(t873 ) uses(t26 ))
+<   MOVE("	mv	`d0,	`s0" defs(t874 ) uses(t27 ))
+---
+>   MOVE("	mv	`d0,	`s0" defs(t864 ) uses(t1 ))
+>   MOVE("	mv	`d0,	`s0" defs(t865 ) uses(t9 ))
+>   MOVE("	mv	`d0,	`s0" defs(t866 ) uses(t18 ))
+>   MOVE("	mv	`d0,	`s0" defs(t867 ) uses(t19 ))
+>   MOVE("	mv	`d0,	`s0" defs(t868 ) uses(t20 ))
+>   MOVE("	mv	`d0,	`s0" defs(t869 ) uses(t21 ))
+>   MOVE("	mv	`d0,	`s0" defs(t870 ) uses(t22 ))
+>   MOVE("	mv	`d0,	`s0" defs(t871 ) uses(t23 ))
+>   MOVE("	mv	`d0,	`s0" defs(t872 ) uses(t24 ))
+>   MOVE("	mv	`d0,	`s0" defs(t873 ) uses(t25 ))
+>   MOVE("	mv	`d0,	`s0" defs(t874 ) uses(t26 ))
+>   MOVE("	mv	`d0,	`s0" defs(t875 ) uses(t27 ))
+2387,2389c2387,2389
+<   OPER("	lw	`d0,	-4(`s0)" defs(t876 ) uses(t218 ))
+<   OPER("	lw	`d0,	28(`s0)" defs(t875 ) uses(t876 ))
+<   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t875 t10 ))
+---
+>   OPER("	lw	`d0,	-4(`s0)" defs(t877 ) uses(t218 ))
+>   OPER("	lw	`d0,	28(`s0)" defs(t876 ) uses(t877 ))
+>   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t876 t10 ))
+2391,2392c2391,2392
+<   MOVE("	mv	`d0,	`s0" defs(t854 ) uses(t10 ))
+<   OPER("	bne	`s0,	`s1,	`j0" uses(t854 t0 ) jumps(L189 L190 ))
+---
+>   MOVE("	mv	`d0,	`s0" defs(t855 ) uses(t10 ))
+>   OPER("	bne	`s0,	`s1,	`j0" uses(t855 t0 ) jumps(L189 L190 ))
+2400,2402c2400,2402
+<   OPER("	lw	`d0,	-4(`s0)" defs(t878 ) uses(t223 ))
+<   OPER("	lw	`d0,	20(`s0)" defs(t877 ) uses(t878 ))
+<   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t877 t10 ))
+---
+>   OPER("	lw	`d0,	-4(`s0)" defs(t879 ) uses(t223 ))
+>   OPER("	lw	`d0,	20(`s0)" defs(t878 ) uses(t879 ))
+>   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t878 t10 ))
+2404,2405c2404,2405
+<   MOVE("	mv	`d0,	`s0" defs(t858 ) uses(t10 ))
+<   MOVE("	mv	`d0,	`s0" defs(t10 ) uses(t858 ))
+---
+>   MOVE("	mv	`d0,	`s0" defs(t859 ) uses(t10 ))
+>   MOVE("	mv	`d0,	`s0" defs(t10 ) uses(t859 ))
+2412,2414c2412,2414
+<   OPER("	lw	`d0,	-4(`s0)" defs(t880 ) uses(t224 ))
+<   OPER("	lw	`d0,	32(`s0)" defs(t879 ) uses(t880 ))
+<   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t879 t10 ))
+---
+>   OPER("	lw	`d0,	-4(`s0)" defs(t881 ) uses(t224 ))
+>   OPER("	lw	`d0,	32(`s0)" defs(t880 ) uses(t881 ))
+>   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t880 t10 ))
+2416,2417c2416,2417
+<   MOVE("	mv	`d0,	`s0" defs(t859 ) uses(t10 ))
+<   OPER("	bne	`s0,	`s1,	`j0" uses(t859 t0 ) jumps(L198 L199 ))
+---
+>   MOVE("	mv	`d0,	`s0" defs(t860 ) uses(t10 ))
+>   OPER("	bne	`s0,	`s1,	`j0" uses(t860 t0 ) jumps(L198 L199 ))
+2427,2428c2427,2428
+<   OPER("	addi	`d0,	`s0,	4" defs(t881 ) uses(t219 ))
+<   MOVE("	mv	`d0,	`s0" defs(t856 ) uses(t881 ))
+---
+>   OPER("	addi	`d0,	`s0,	4" defs(t882 ) uses(t219 ))
+>   MOVE("	mv	`d0,	`s0" defs(t857 ) uses(t882 ))
+2433,2435c2433,2435
+<   OPER("	lw	`d0,	-4(`s0)" defs(t883 ) uses(t220 ))
+<   OPER("	lw	`d0,	12(`s0)" defs(t882 ) uses(t883 ))
+<   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t882 t10 ))
+---
+>   OPER("	lw	`d0,	-4(`s0)" defs(t884 ) uses(t220 ))
+>   OPER("	lw	`d0,	12(`s0)" defs(t883 ) uses(t884 ))
+>   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t883 t10 ))
+2437,2438c2437,2438
+<   MOVE("	mv	`d0,	`s0" defs(t855 ) uses(t10 ))
+<   OPER("	sw	`s0,	(`s1)" uses(t855 t856 ))
+---
+>   MOVE("	mv	`d0,	`s0" defs(t856 ) uses(t10 ))
+>   OPER("	sw	`s0,	(`s1)" uses(t856 t857 ))
+2442,2443c2442,2443
+<   OPER("	lw	`d0,	4(`s0)" defs(t884 ) uses(t222 ))
+<   MOVE("	mv	`d0,	`s0" defs(t221 ) uses(t884 ))
+---
+>   OPER("	lw	`d0,	4(`s0)" defs(t885 ) uses(t222 ))
+>   MOVE("	mv	`d0,	`s0" defs(t221 ) uses(t885 ))
+2448,2450c2448,2450
+<   OPER("	lw	`d0,	-4(`s0)" defs(t886 ) uses(t221 ))
+<   OPER("	lw	`d0,	80(`s0)" defs(t885 ) uses(t886 ))
+<   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t885 t10 t11 ))
+---
+>   OPER("	lw	`d0,	-4(`s0)" defs(t887 ) uses(t221 ))
+>   OPER("	lw	`d0,	80(`s0)" defs(t886 ) uses(t887 ))
+>   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t886 t10 t11 ))
+2452,2453c2452,2453
+<   MOVE("	mv	`d0,	`s0" defs(t857 ) uses(t10 ))
+<   MOVE("	mv	`d0,	`s0" defs(t217 ) uses(t857 ))
+---
+>   MOVE("	mv	`d0,	`s0" defs(t858 ) uses(t10 ))
+>   MOVE("	mv	`d0,	`s0" defs(t217 ) uses(t858 ))
+2459c2459
+<   MOVE("	mv	`d0,	`s0" defs(t861 ) uses(t225 ))
+---
+>   MOVE("	mv	`d0,	`s0" defs(t862 ) uses(t225 ))
+2464,2466c2464,2466
+<   OPER("	lw	`d0,	-4(`s0)" defs(t888 ) uses(t226 ))
+<   OPER("	lw	`d0,	16(`s0)" defs(t887 ) uses(t888 ))
+<   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t887 t10 ))
+---
+>   OPER("	lw	`d0,	-4(`s0)" defs(t890 ) uses(t226 ))
+>   OPER("	lw	`d0,	16(`s0)" defs(t889 ) uses(t890 ))
+>   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t889 t10 ))
+2468,2469c2468,2469
+<   MOVE("	mv	`d0,	`s0" defs(t860 ) uses(t10 ))
+<   OPER("	sw	`s0,	(`s1)" uses(t860 t861 ))
+---
+>   MOVE("	mv	`d0,	`s0" defs(t861 ) uses(t10 ))
+>   OPER("	sw	`s0,	(`s1)" uses(t861 t862 ))
+2473,2474c2473,2474
+<   OPER("	lw	`d0,	0(`s0)" defs(t889 ) uses(t228 ))
+<   MOVE("	mv	`d0,	`s0" defs(t227 ) uses(t889 ))
+---
+>   OPER("	lw	`d0,	0(`s0)" defs(t891 ) uses(t228 ))
+>   MOVE("	mv	`d0,	`s0" defs(t227 ) uses(t891 ))
+2479,2481c2479,2481
+<   OPER("	lw	`d0,	-4(`s0)" defs(t891 ) uses(t227 ))
+<   OPER("	lw	`d0,	80(`s0)" defs(t890 ) uses(t891 ))
+<   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t890 t10 t11 ))
+---
+>   OPER("	lw	`d0,	-4(`s0)" defs(t893 ) uses(t227 ))
+>   OPER("	lw	`d0,	80(`s0)" defs(t892 ) uses(t893 ))
+>   OPER("	jalr	`s0" defs(t1 t5 t6 t7 t28 t29 t30 t31 t10 t11 t12 t13 t14 t15 t16 t17 ) uses(t892 t10 t11 ))
+2483,2484c2483,2484
+<   MOVE("	mv	`d0,	`s0" defs(t862 ) uses(t10 ))
+<   MOVE("	mv	`d0,	`s0" defs(t217 ) uses(t862 ))
+---
+>   MOVE("	mv	`d0,	`s0" defs(t863 ) uses(t10 ))
+>   MOVE("	mv	`d0,	`s0" defs(t217 ) uses(t863 ))
+2487,2498c2487,2498
+<   MOVE("	mv	`d0,	`s0" defs(t27 ) uses(t874 ))
+<   MOVE("	mv	`d0,	`s0" defs(t26 ) uses(t873 ))
+<   MOVE("	mv	`d0,	`s0" defs(t25 ) uses(t872 ))
+<   MOVE("	mv	`d0,	`s0" defs(t24 ) uses(t871 ))
+<   MOVE("	mv	`d0,	`s0" defs(t23 ) uses(t870 ))
+<   MOVE("	mv	`d0,	`s0" defs(t22 ) uses(t869 ))
+<   MOVE("	mv	`d0,	`s0" defs(t21 ) uses(t868 ))
+<   MOVE("	mv	`d0,	`s0" defs(t20 ) uses(t867 ))
+<   MOVE("	mv	`d0,	`s0" defs(t19 ) uses(t866 ))
+<   MOVE("	mv	`d0,	`s0" defs(t18 ) uses(t865 ))
+<   MOVE("	mv	`d0,	`s0" defs(t9 ) uses(t864 ))
+<   MOVE("	mv	`d0,	`s0" defs(t1 ) uses(t863 ))
+---
+>   MOVE("	mv	`d0,	`s0" defs(t27 ) uses(t875 ))
+>   MOVE("	mv	`d0,	`s0" defs(t26 ) uses(t874 ))
+>   MOVE("	mv	`d0,	`s0" defs(t25 ) uses(t873 ))
+>   MOVE("	mv	`d0,	`s0" defs(t24 ) uses(t872 ))
+>   MOVE("	mv	`d0,	`s0" defs(t23 ) uses(t871 ))
+>   MOVE("	mv	`d0,	`s0" defs(t22 ) uses(t870 ))
+>   MOVE("	mv	`d0,	`s0" defs(t21 ) uses(t869 ))
+>   MOVE("	mv	`d0,	`s0" defs(t20 ) uses(t868 ))
+>   MOVE("	mv	`d0,	`s0" defs(t19 ) uses(t867 ))
+>   MOVE("	mv	`d0,	`s0" defs(t18 ) uses(t866 ))
+>   MOVE("	mv	`d0,	`s0" defs(t9 ) uses(t865 ))
+>   MOVE("	mv	`d0,	`s0" defs(t1 ) uses(t864 ))
 
