@@ -1,0 +1,91 @@
+rm -f Parse/Main.class Absyn/Absyn.class Absyn/AddExpr.class Absyn/AndExpr.class Absyn/ArrayExpr.class Absyn/ArrayType.class Absyn/AssignableExpr.class Absyn/AssignStmt.class Absyn/BinOpExpr.class Absyn/BlockStmt.class Absyn/BooleanType.class Absyn/CallExpr.class Absyn/ClassDecl.class Absyn/DivExpr.class Absyn/EqualExpr.class Absyn/Expr.class Absyn/FalseExpr.class Absyn/FieldExpr.class Absyn/Formal.class Absyn/GreaterExpr.class Absyn/IdentifierExpr.class Absyn/IdentifierType.class Absyn/IfStmt.class Absyn/IntegerLiteral.class Absyn/IntegerType.class Absyn/LesserExpr.class Absyn/MethodDecl.class Absyn/MulExpr.class Absyn/NegExpr.class Absyn/NewArrayExpr.class Absyn/NewObjectExpr.class Absyn/NotEqExpr.class Absyn/NotExpr.class Absyn/NullExpr.class Absyn/OrExpr.class Absyn/PrintVisitor.class Absyn/Program.class Absyn/Stmt.class Absyn/StringLiteral.class Absyn/SubExpr.class Absyn/ThisExpr.class Absyn/ThreadDecl.class Absyn/TreeVisitor.class Absyn/TrueExpr.class Absyn/Type.class Absyn/VarDecl.class Absyn/Visitable.class Absyn/Visitor.class Absyn/VoidDecl.class Absyn/WhileStmt.class Absyn/XinuCallExpr.class Absyn/XinuCallStmt.class Symbol/Symbol.class Symbol/Table.class Types/ARRAY.class Types/BOOLEAN.class Types/CLASS.class Types/CombinedVisitor.class Types/FIELD.class Types/FUNCTION.class Types/INT.class Types/NIL.class Types/OBJECT.class Types/PrintTypeVisitor.class Types/RECORD.class Types/STRING.class Types/Type.class Types/TypesPrint.class Types/TypesTypeVisitor.class Types/TypeVisitor.class Types/Visitable.class Types/VOID.class Semant/Main.class Frame/Access.class Frame/Frame.class Riscv/CodeGen.class Riscv/InFrame.class Riscv/InReg.class Riscv/RiscvFrame.class Temp/Label.class Temp/Temp.class Translate/Cx.class Translate/DataFrag.class Translate/Ex.class Translate/Exp.class Translate/Frag.class Translate/IfThenElseExp.class Translate/Main.class Translate/Nx.class Translate/ProcFrag.class Translate/RelCx.class Translate/Translate.class Tree/BINOP.class Tree/CALL.class Tree/CJUMP.class Tree/CodeVisitor.class Tree/CONST.class Tree/ESEQ.class Tree/Exp.class Tree/EXP.class Tree/Hospitable.class Tree/IntVisitor.class Tree/JUMP.class Tree/LABEL.class Tree/MEM.class Tree/MOVE.class Tree/NAME.class Tree/Print.class Tree/SEQ.class Tree/Stm.class Tree/TEMP.class Assem/Instr.class Assem/LABEL.class Assem/Main.class Assem/MOVE.class Assem/OPER.class Canon/BasicBlocks.class Canon/Canon.class Canon/TraceSchedule.class \
+	Parse/SimpleCharStream.java Parse/ParseException.java Parse/Token.java Parse/TokenMgrError.java Parse/MiniJavaParser.java Parse/MiniJavaParserConstants.java Parse/MiniJavaParserTokenManager.java Parse/SimpleCharStream.class Parse/ParseException.class Parse/Token.class Parse/TokenMgrError.class Parse/MiniJavaParser.class Parse/MiniJavaParserConstants.class Parse/MiniJavaParserTokenManager.class\
+                'Parse/MiniJavaParser$JJCalls.class' \
+                'Parse/MiniJavaParser$LookaheadSuccess.class' 
+cd Parse; javacc MiniJavaParser.jj;
+Java Compiler Compiler Version 7.0.13 (Parser Generator)
+(type "javacc" with no arguments for help)
+Reading from file MiniJavaParser.jj . . .
+File "TokenMgrError.java" does not exist.  Will create one.
+File "ParseException.java" does not exist.  Will create one.
+File "Token.java" does not exist.  Will create one.
+File "SimpleCharStream.java" does not exist.  Will create one.
+Parser generated with 0 errors and 3 warnings.
+javac -cp . Parse/SimpleCharStream.java Parse/ParseException.java Parse/Token.java Parse/TokenMgrError.java Parse/MiniJavaParser.java Parse/MiniJavaParserConstants.java Parse/MiniJavaParserTokenManager.java
+javac -cp . Parse/Main.java
+javac -cp . Riscv/CodeGen.java
+javac -cp . Translate/Main.java
+javac -cp . Assem/Main.java
+
+Running test 1
+70c70
+< 	sw	t0,	0(sp)
+---
+> 	sw	t0,	0(sp) //Tree.CALL
+72c72
+< 	sw	t0,	4(sp)
+---
+> 	sw	t0,	4(sp) //Tree.CALL
+74c74
+< 	sw	t0,	8(sp)
+---
+> 	sw	t0,	8(sp) //Tree.CALL
+92c92
+< 	sw	t0,	0(sp)
+---
+> 	sw	t0,	0(sp) //Tree.CALL
+94c94
+< 	sw	t0,	4(sp)
+---
+> 	sw	t0,	4(sp) //Tree.CALL
+96c96
+< 	sw	t0,	8(sp)
+---
+> 	sw	t0,	8(sp) //Tree.CALL
+121c121
+< 	sw	t0,	0(sp)
+---
+> 	sw	t0,	0(sp) //Tree.CALL
+123c123
+< 	sw	t0,	4(sp)
+---
+> 	sw	t0,	4(sp) //Tree.CALL
+125c125
+< 	sw	t0,	8(sp)
+---
+> 	sw	t0,	8(sp) //Tree.CALL
+140c140
+< 	sw	t1,	0(sp)
+---
+> 	sw	t1,	0(sp) //Tree.CALL
+142,143c142,143
+< 	sw	t1,	4(sp)
+< 	sw	t0,	8(sp)
+---
+> 	sw	t1,	4(sp) //Tree.CALL
+> 	sw	t0,	8(sp) //Tree.CALL
+174c174
+< 	mul	a1,	a1,	a3
+---
+> 	mul	a1,	a3,	a1
+179c179
+< 	mul	a1,	a1,	a5
+---
+> 	mul	a1,	a5,	a1
+182c182
+< 	mul	a1,	a1,	a6
+---
+> 	mul	a1,	a6,	a1
+185c185
+< 	mul	a1,	a1,	a7
+---
+> 	mul	a1,	a7,	a1
+190c190
+< 	mul	a0,	a0,	t0
+---
+> 	mul	a0,	t0,	a0
+193c193
+< 	mul	a0,	a0,	t1
+---
+> 	mul	a0,	t1,	a0
+Finished test 1

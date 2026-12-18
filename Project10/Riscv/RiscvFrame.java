@@ -354,6 +354,10 @@ public class RiscvFrame extends Frame.Frame
         return insts;
     }
 
+    public String frameSizeSym() {
+        return name + "_framesize";
+    }
+
     public void procEntryExit1(List<Tree.Stm> body)
     {
         List<Tree.Stm> prologue = new LinkedList<Tree.Stm>();

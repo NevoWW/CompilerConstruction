@@ -80,6 +80,34 @@ public class CodeGen implements Tree.CodeVisitor{
         return k;
     }
 
+    private boolean isFP(Tree.Exp e) {
+        return e instanceof TEMP &&
+            ((TEMP)e).temp == RiscvFrame.FP;
+    }
+
+    private Integer fpOffset(Tree.Exp e) {
+        if (isFP(e))
+            return 0;
+
+        if (e instanceof BINOP &&
+            ((BINOP)e).binop == BINOP.PLUS) {
+
+            BINOP b = (BINOP)e;
+
+            if (isFP(b.left) && b.right instanceof CONST)
+                return ((CONST)b.right).value;
+
+            if (isFP(b.right) && b.left instanceof CONST)
+                return ((CONST)b.left).value;
+        }
+
+        return null;
+    }
+
+    private String fsym() {
+        return ((RiscvFrame)frame).frameSizeSym();
+    }
+
     public Temp visit(TEMP n) {
         return n.temp;
     }
@@ -168,6 +196,21 @@ public class CodeGen implements Tree.CodeVisitor{
     public Temp visit(MEM n){
         Temp t = new Temp();
 
+        Integer k = fpOffset(n.exp);
+
+        if (k != null) {
+            t = new Temp();
+
+            emit(new Assem.OPER(
+                "\tlw\t`d0,\t" + k + "+" + fsym() + "(`s0)",
+                L(t),
+                L(RiscvFrame.SP),
+                null
+            ));
+
+            return t;
+        }
+
         if(n.exp instanceof BINOP && ((BINOP) n.exp).binop == BINOP.PLUS){
             BINOP binop = (BINOP) n.exp;
             if(binop.left instanceof CONST && isConst12(((CONST) binop.left).value)){
@@ -196,7 +239,6 @@ public class CodeGen implements Tree.CodeVisitor{
     public Temp visit(CALL n){
 
         int nRegs = RiscvFrame.argRegs.length;
-        
         for (int i = 0; i < n.args.size(); i++){
             Temp arg =munchExp(n.args.get(i));
             if(i < nRegs){
@@ -244,6 +286,20 @@ public class CodeGen implements Tree.CodeVisitor{
 
         if(n.dst instanceof MEM ){
             MEM m = (MEM) n.dst;
+            Integer k = fpOffset(m.exp);
+
+            if (k != null) {
+                Temp src = munchExp(n.src);
+
+                emit(new Assem.OPER(
+                    "\tsw\t`s0,\t" + k + "+" + fsym() + "(`s1)",
+                    null,
+                    L(src, RiscvFrame.SP),
+                    null
+                ));
+
+                return;
+            }
 
             if(m.exp instanceof BINOP && ((BINOP) m.exp).binop == BINOP.PLUS){
                 BINOP binop = (BINOP) m.exp;

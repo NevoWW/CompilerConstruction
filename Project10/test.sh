@@ -30,9 +30,9 @@ make
 echo
 echo Running test 1
 
-java Assem.Main < testcases/ManyArgs.java - > proj.out
+java Assem.Main < testcases/ManyArgs.java -| ~brylow/cosc4400/Projects/mjalloc - > proj.out
 # | ~brylow/cosc4400/Projects/mjalloc -  
-~brylow/cosc4400/Projects/mjparser testcases/Factorial.java  | ~brylow/cosc4400/Projects/mjchecker - |  ~brylow/cosc4400/Projects/mjtranslator - | ~brylow/cosc4400/Projects/mjassem - > ref.out
+~brylow/cosc4400/Projects/mjparser testcases/ManyArgs.java  | ~brylow/cosc4400/Projects/mjchecker - |  ~brylow/cosc4400/Projects/mjtranslator - | ~brylow/cosc4400/Projects/mjassem - | ~brylow/cosc4400/Projects/mjalloc - > ref.out
 diff proj.out ref.out
 rm proj.out ref.out
 echo Finished test 1
